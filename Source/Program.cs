@@ -31,7 +31,7 @@ bld.Services.SwaggerDocument(o =>
     o.EnableJWTBearerAuth = false;
     o.DocumentSettings = s =>
     {
-        s.DocumentName = "Initial-Release";
+        s.DocumentName = "v1";
         s.Title = "Web API";
         s.Version = "v1.0";
         s.AddAuth(ApikeyAuth.SchemeName, new()

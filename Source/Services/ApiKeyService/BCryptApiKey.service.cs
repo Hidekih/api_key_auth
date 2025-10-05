@@ -1,21 +1,23 @@
+using Microsoft.AspNetCore.WebUtilities;
 using System.Security.Cryptography;
 
 namespace Services;
 
 public class BCryptApiKeyService : IApiKeyService
 {
-    private const int _numberOfSecureBytesToGenerate = 32;
+    private const int _bytesToId = 8;
+    private const int _bytesToGenerate = 32;
     private const int _saltLength = 12;
 
     public (string apiKey, string hashedApiKey) GenerateApiKey(string prefix)
     {
-        var bytes = RandomNumberGenerator.GetBytes(_numberOfSecureBytesToGenerate);
+        byte[] idBytes = RandomNumberGenerator.GetBytes(_bytesToId);
+        byte[] keyBytes = RandomNumberGenerator.GetBytes(_bytesToGenerate);
 
-        string base64String = Convert.ToBase64String(bytes)
-            .Replace("+", "_")
-            .Replace("/", "_");
-
-        var apiKey = $"{prefix}.{base64String}";
+        string keyId = WebEncoders.Base64UrlEncode(idBytes);
+        string keySecret = WebEncoders.Base64UrlEncode(keyBytes);
+        
+        var apiKey = $"{keyId}.{keySecret}";
 
         return (apiKey, HashString(apiKey));
     }
